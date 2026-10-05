@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-htnl-synthetic = "htnl.experiments.run_synthetic:main"
+htnl-synthetic = "htnl.experiments.run_all:main_synthetic"
 htnl-real = "htnl.experiments.run_real_data:main"
 
 [tool.setuptools.packages.find]
