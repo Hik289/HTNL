@@ -87,7 +87,7 @@ def _z_update_v(Q_v_blocks, descend_idx, d_v, rho, p, n_g,
 
 def solve_admm(X, Y, groups, lattice, C=1.0, p=1.5, rho=5.0,
                max_outer=2, max_iter=50, fista_iters=8, tol=1e-3,
-               kkt_threshold=0.01, max_add=5, verbose=False, lam=1.0):
+               kkt_threshold=0.01, max_add=5, verbose=False, lam=1.0, max_len=2):
     S = len(X)
     history = {'obj': [], 'primal_res': [], 'dual_res': [],
                'rounds': [], 'active_size': []}
@@ -200,7 +200,7 @@ def solve_admm(X, Y, groups, lattice, C=1.0, p=1.5, rho=5.0,
         if outer < max_outer - 1:
             new_v = active_set_expand(W, X, Y, Phi, U, lattice, groups, C,
                                       threshold=kkt_threshold,
-                                      max_add=max_add, max_len=2)
+                                      max_add=max_add, max_len=max_len)
             if not new_v:
                 W_dict_final = W_array_to_dict(W, U, S)
                 break

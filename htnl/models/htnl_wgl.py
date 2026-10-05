@@ -82,7 +82,7 @@ def fista_group_lasso(Phi, Y, U, c_dict, groups, S, C, W_init=None,
 
 def solve_wgl(X, Y, groups, lattice, C=1.0, p=1.5, lambda_reg=5.0,
               max_outer=2, max_iter=25, fista_iters=200, tol=1e-3,
-              kkt_threshold=0.01, max_add=5, verbose=False, eps=1e-8):
+              kkt_threshold=0.01, max_add=5, verbose=False, eps=1e-8, max_len=2):
     S = len(X)
     history = {'obj': [], 'rounds': [], 'active_size': []}
     active_set = [frozenset([i]) for i in range(lattice.V)]
@@ -149,7 +149,7 @@ def solve_wgl(X, Y, groups, lattice, C=1.0, p=1.5, lambda_reg=5.0,
         if outer < max_outer - 1:
             new_v = active_set_expand(W, X, Y, Phi, U, lattice, groups, C,
                                       threshold=kkt_threshold,
-                                      max_add=max_add, max_len=2)
+                                      max_add=max_add, max_len=max_len)
             if not new_v:
                 W_dict_final = W_array_to_dict(W, U, S)
                 break

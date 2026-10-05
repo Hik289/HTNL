@@ -63,7 +63,7 @@ def _vqf_update_aux(W, U, groups, p, eps=1e-8):
 
 def solve_vqf(X, Y, groups, lattice, C=1.0, p=1.5,
               max_outer=2, max_inner=25, tol=1e-3, kkt_threshold=0.01,
-              max_add=5, verbose=False):
+              max_add=5, verbose=False, max_len=2):
     S = len(X)
     history = {'obj': [], 'rounds': [], 'active_size': []}
 
@@ -98,7 +98,7 @@ def solve_vqf(X, Y, groups, lattice, C=1.0, p=1.5,
         if outer < max_outer - 1:
             new_v = active_set_expand(W, X, Y, Phi, U, lattice, groups, C,
                                       threshold=kkt_threshold,
-                                      max_add=max_add, max_len=2)
+                                      max_add=max_add, max_len=max_len)
             if not new_v:
                 W_dict_final = W_array_to_dict(W, U, S)
                 break

@@ -16,5 +16,9 @@ dependencies = [
     "matplotlib>=3.7",
 ]
 
+[project.scripts]
+htnl-synthetic = "htnl.experiments.run_synthetic:main"
+htnl-real = "htnl.experiments.run_real_data:main"
+
 [tool.setuptools.packages.find]
 include = ["htnl*"]
