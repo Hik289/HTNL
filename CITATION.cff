@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite it using the metadata below.
+title: 'Optimising Hierarchical Tensor-Network Lasso: A Comparative Study of Four
+  Algorithms on Real-World Binary Classification Datasets'
+type: software
+authors:
+- given-names: Xinyuan
+  family-names: Song
+repository-code: https://github.com/Hik289/HTNL
