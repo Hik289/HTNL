@@ -219,7 +219,7 @@ If you use this implementation, please cite the accompanying manuscript:
 ```bibtex
 @misc{htnl2026optimising,
   title  = {Optimising Hierarchical Tensor-Network Lasso: A Comparative Study of Four Algorithms on Real-World Binary Classification Datasets},
-  author = {Anonymous Authors},
+  author = {Xinyuan Song},
   year   = {2026},
   note   = {Code release}
 }
