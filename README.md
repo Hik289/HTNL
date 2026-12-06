@@ -35,7 +35,9 @@ selection, evaluated on 11 real-world binary classification datasets:
 | **ADMM-Bisect** | ADMM with exact bisection proximal operator; replaces FISTA for hard-zero thresholding |
 | **WGL-Cont (λ=1)** | Weighted one-level group-lasso continuation (Song & Zhao, NeurIPS 2024) |
 
-![Algorithm comparison](figures/1-3.png)
+[![HTNL optimization pipeline](figures/pipeline_vector_text.png)](figures/pipeline_vector_text.pdf)
+
+Main figure: [PDF](figures/pipeline_vector_text.pdf) and [SVG](figures/pipeline_vector_text.svg), both with selectable vector text.
 
 ### Key Findings
 
@@ -58,7 +60,10 @@ selection, evaluated on 11 real-world binary classification datasets:
 |-- README.md
 |-- requirements.txt
 |-- figures/
-|   `-- 1-3.png                  # Algorithm comparison figure
+|   |-- pipeline_vector_text.pdf # Main figure with selectable vector text
+|   |-- pipeline_vector_text.svg # Self-contained SVG with embedded fonts
+|   |-- pipeline_vector_text.png # Preview of the main figure
+|   `-- 1-3.png                  # Earlier comparison figure
 `-- htnl/
     |-- models/
     |   |-- _core.py             # Shared Huber-hinge, weighted-ridge, active-set utilities
